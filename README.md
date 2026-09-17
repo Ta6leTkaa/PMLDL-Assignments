@@ -19,7 +19,7 @@ python3 -m venv .venv
 ```
 
 The first run starts immediately. The full pipeline repeats every 5 minutes
-while the process is running. Use Ctrl+C to stop the scheduler.
+while the process is running.
 
 - App: http://localhost:8501
 - API docs: http://localhost:8001/docs
@@ -34,7 +34,16 @@ For a single run:
 .venv/bin/python services/pipeline/run.py
 ```
 
-To stop the containers:
+## Stop
+
+If the scheduler is running in the current terminal, press `Ctrl+C`. To stop a
+scheduler running in the background:
+
+```bash
+pkill -INT -f 'services/pipeline/run.py --schedule'
+```
+
+Then stop the containers:
 
 ```bash
 docker compose -f code/deployment/docker-compose.yml down
@@ -43,15 +52,12 @@ docker compose -f code/deployment/docker-compose.yml down
 ## Files
 
 - `data/raw/housing.csv` — source dataset.
-- `data/processed/` — train/test splits and preparation report.
+- `data/processed/` — train/test splits.
 - `models/model.joblib` — trained model and feature transformer.
-- `models/metrics.json` — test metrics and training parameters.
-- `models/training_history.jsonl` — training history.
-- `services/pipeline/logs/` — stage logs, `latest.json`, and `runs.jsonl`.
+- `models/metrics.json` — test metrics.
 
 Data is split 80/20 with seed 42. Missing values are filled using training
 statistics, and training outliers are removed using 3 IQR bounds.
-Each run checks the deployed model hash and a prediction through the web form.
 
 ## Checks
 

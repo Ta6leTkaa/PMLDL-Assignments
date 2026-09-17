@@ -1,4 +1,3 @@
-"""Web form calling the prediction API over HTTP."""
 import os
 
 import requests
